@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mariana & Daniel · Nuestra boda</title>
+  <meta name="description" content="Te invitamos a celebrar nuestra boda el sábado 17 de julio de 2027.">
+  <meta property="og:title" content="Mariana & Daniel · Nuestra boda">
+  <meta property="og:description" content="Te invitamos a celebrar nuestra boda el sábado 17 de julio de 2027.">
+  <meta name="theme-color" content="#4a3c30">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" as="image" href="arte/sello.webp">
+  <link rel="preload" as="image" href="arte/marco.webp">
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="cerrado">
+<noscript><style>#sobre { display: none; } .cerrado { overflow: auto; height: auto; }</style></noscript>
+
+<!-- ============ El sobre ============ -->
+<div class="sobre" id="sobre">
+  <div class="solapa" data-lado="izq">
+    <div class="papel-solapa"><i class="flores"></i><svg aria-hidden="true"><path class="halo"/><path class="canto"/></svg><i class="sombra"></i></div>
+  </div>
+  <div class="solapa" data-lado="der">
+    <div class="papel-solapa"><i class="flores"></i><svg aria-hidden="true"><path class="halo"/><path class="canto"/></svg><i class="sombra"></i></div>
+  </div>
+  <div class="solapa" data-lado="abajo">
+    <div class="papel-solapa"><i class="flores"></i><svg aria-hidden="true"><path class="halo"/><path class="canto"/></svg><i class="sombra"></i></div>
+  </div>
+  <div class="solapa" data-lado="arriba">
+    <div class="papel-solapa"><i class="flores"></i><svg aria-hidden="true"><path class="halo"/><path class="canto"/></svg><i class="sombra"></i></div>
+    <div class="sello" id="sello"><span id="sello-letras"></span></div>
+  </div>
+  <p class="pista" id="sobre-pista">Toca para abrir</p>
+  <button class="abrir-sobre" id="abrir-sobre" type="button" aria-label="Abrir la invitación"></button>
+</div>
+
+
+<header class="portada" id="portada">
+  <img class="fondo" id="foto-fondo" alt="" fetchpriority="high">
+  <div class="portada-centro">
+    <p class="para" id="para" hidden></p>
+    <p class="rotulo">Nuestra boda</p>
+    <h1 class="nombres" id="nombres"><span class="uno"><span id="n1"></span> <i>&amp;</i></span><span class="dos" id="n2"></span></h1>
+    <div class="retrato">
+      <div class="retrato-foto"><img id="foto-retrato" alt=""></div>
+      <img class="marco" src="arte/marco.webp" width="720" height="944" alt="">
+    </div>
+    <p class="fecha-num" id="fecha-num"></p>
+  </div>
+  <div class="encaje sube" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="papel saludo">
+    <h2 class="aparece" id="saludo"></h2>
+    <p class="texto aparece" id="mensaje"></p>
+    <p class="texto lugares aparece" id="reservados" hidden></p>
+    <i class="corazon aparece" aria-hidden="true"></i>
+    <div class="semana aparece" id="semana"></div>
+    <a class="fecha-link aparece" id="btn-cal" target="_blank" rel="noopener"><span id="fecha-larga"></span><small>Agregar al calendario</small></a>
+  </section>
+
+  <section class="papel galeria" id="galeria" hidden>
+    <h2 class="aparece" id="galeria-titulo"></h2>
+    <div class="fotos" id="fotos"></div>
+  </section>
+
+  <section class="papel ubicacion">
+    <h2 class="aparece">Ubicación</h2>
+    <img class="palacio" id="palacio" src="arte/palacio.svg" width="988" height="460" alt="Ilustración del palacio donde será la boda" loading="lazy">
+    <h3 class="aparece" id="lugar"></h3>
+    <p class="texto dir aparece" id="direccion"></p>
+    <a class="btn aparece" id="btn-mapa" target="_blank" rel="noopener">Cómo llegar</a>
+  </section>
+
+  <section class="cacao programa" id="programa">
+    <div class="encaje baja" aria-hidden="true"></div>
+    <h2 class="aparece">Programa del día</h2>
+    <ol id="programa-lista"></ol>
+  </section>
+
+  <section class="papel vestimenta" id="vestimenta">
+    <h2 class="aparece">Código de vestimenta</h2>
+    <p class="texto aparece" id="vest-texto"></p>
+    <div class="colores aparece" id="vest-colores" role="img" aria-label="Verde olivo, café, arena y gris perla"></div>
+    <p class="texto aparece" id="vest-nota"></p>
+    <svg class="rizo aparece" viewBox="0 0 90 24" aria-hidden="true"><path d="M2 15c14 4 26-1 27-7 .6-5-7-6-8-1-1 7 14 10 28 8 13-1.8 24-3 36-1M78 9.5l8 4.7-7.5 4.8"/></svg>
+    <div class="ideas aparece" id="ideas" tabindex="0" role="group" aria-label="Ideas de vestimenta, desliza para ver más"></div>
+  </section>
+
+  <section class="papel detalles" id="detalles">
+    <h2 class="aparece">Detalles</h2>
+    <div id="detalles-lista"></div>
+  </section>
+
+  <section class="cacao confirmar" id="confirmar">
+    <div class="encaje baja" aria-hidden="true"></div>
+    <h2 class="aparece">Confirma tu asistencia</h2>
+    <p class="texto aparece" id="rsvp-limite"></p>
+    <form class="form aparece" id="form" novalidate>
+      <div class="campo">
+        <label for="f-nombre">Nombre completo</label>
+        <input id="f-nombre" type="text" autocomplete="name" maxlength="80" aria-describedby="e-nombre">
+        <p class="error" id="e-nombre" aria-live="polite"></p>
+      </div>
+      <fieldset class="campo" id="campo-va">
+        <legend id="va-titulo">¿Nos acompañas?</legend>
+        <div class="dos-op">
+          <label class="opcion"><input type="radio" name="va" value="si" aria-describedby="e-va"><i class="corazon"></i><span id="op-si">Sí, ahí estaré</span></label>
+          <label class="opcion"><input type="radio" name="va" value="no"><i class="corazon"></i><span id="op-no">No podré ir</span></label>
+        </div>
+        <p class="error" id="e-va" aria-live="polite"></p>
+      </fieldset>
+      <div class="campo" id="campo-acomp" hidden>
+        <label for="f-acomp">Acompañantes</label>
+        <select id="f-acomp"></select>
+        <p class="ayuda" id="ayuda-acomp"></p>
+      </div>
+      <fieldset class="campo" id="campo-bebidas" hidden>
+        <legend>¿Con qué te gustaría brindar? <small>(puedes elegir varias)</small></legend>
+        <div class="bebidas" id="bebidas"></div>
+      </fieldset>
+      <div class="campo" id="campo-restr" hidden>
+        <label for="f-restr">Alergias o dieta especial <small>(opcional)</small></label>
+        <input id="f-restr" type="text" maxlength="160" autocomplete="off">
+      </div>
+      <button class="btn lleno" id="enviar" type="submit">Enviar respuesta</button>
+      <p class="error" id="e-envio" aria-live="polite"></p>
+    </form>
+    <div class="gracias" id="gracias" tabindex="-1" hidden>
+      <p class="gracias-titulo" id="gracias-titulo"></p>
+      <p class="texto" id="gracias-texto"></p>
+      <button class="btn claro" id="cambiar" type="button">Cambiar mi respuesta</button>
+    </div>
+  </section>
+</main>
+
+<footer class="cierre">
+  <img class="fondo" id="foto-cierre" alt="" loading="lazy">
+  <div class="cierre-texto">
+    <p class="despedida aparece" id="despedida"></p>
+    <p class="nombres aparece" id="firma"></p>
+    <p class="faltan aparece" id="faltan"></p>
+  </div>
+  <p class="creditos">Invitación digital por Lunaria</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="evento.js" defer></script>
+<script src="sobre.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
